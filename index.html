@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Node.js & Express.js - JavaScript Features</title>
+
+    <!-- RevealJS Core CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.css">
+    <!-- RevealJS Theme (Night/Dark for Modern Look) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/theme/night.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.staticfile.org/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Padauk for Myanmar Text) -->
+    <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom Styles for Typography and Beauty */
+        .reveal {
+            font-family: 'Pyidaungsu', 'Padauk', Tahoma, Arial, sans-serif;
+        }
+        .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+            font-family: 'Pyidaungsu', 'Padauk', sans-serif;
+            text-transform: none; /* Keep original casing */
+            font-weight: 700;
+            color: #68A063; /* Node.js Green */
+        }
+        .reveal h1 { font-size: 2.2em; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .reveal h2 { font-size: 1.8em; }
+        .reveal p, .reveal li {
+            font-size: 1em; /* Increased size for readability */
+            line-height: 1.6;
+            color: #E0E0E0;
+        }
+        .reveal ul { margin-left: 2em; }
+        .reveal li { margin-bottom: 15px; }
+        
+        /* Custom Code Block Styling */
+        .code-box {
+            background-color: #1E1E1E;
+            color: #D4D4D4;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.75em;
+            text-align: left;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            border-left: 5px solid #68A063;
+        }
+        .keyword { color: #569CD6; } /* let, const, function */
+        .string { color: #CE9178; } /* "strings" */
+        .comment { color: #6A9955; font-style: italic; } /* // comments */
+        .function { color: #DCDCAA; } /* function calls */
+        
+        .highlight-text { color: #F0DB4F; font-weight: bold; } /* JS Yellow */
+        
+        /* Slide Specific Layouts */
+        .title-slide { text-align: center; }
+        .icon-large { font-size: 2em; margin-bottom: 20px; color: #68A063; }
+        
+        /* Progress bar color */
+        .reveal .progress span { background: #68A063; }
+    </style>
+</head>
+<body>
+
+<div class="reveal">
+    <div class="slides">
+
+        <!-- Slide 1 -->
+        <section class="title-slide" data-transition="zoom">
+            <i class="fa-brands fa-node-js icon-large"></i>
+            <h1>Node.js & Express.js</h1>
+            <h3>အသုံးများသော JavaScript Features များ</h3>
+            <p style="margin-top: 30px;">မြန်မာလို ပြည့်ပြည့်စုံစုံ လေ့လာကြစို့</p>
+            <p><small>HTML, CSS, JS ဖြင့် ဖန်တီးထားသော Web Presentation</small></p>
+        </section>
+
+        <!-- Slide 2 -->
+        <section data-transition="slide">
+            <h2><i class="fa-solid fa-list"></i> မိတ်ဆက် (Introduction)</h2>
+            <p>ဒီ Slide ၅၀ မှာ ကျွန်တော်တို့ ဘာတွေလေ့လာသွားမလဲ?</p>
+            <ul>
+                <li class="fragment">Node.js နဲ့ Express.js အကြောင်း အခြေခံ</li>
+                <li class="fragment">ES6+ မှာပါဝင်လာတဲ့ JS Features အသစ်များ</li>
+                <li class="fragment">JavaScript ရဲ့ Syntax အရေးအသားများ</li>
+                <li class="fragment">Asynchronous Programming (Promises, Async/Await)</li>
+                <li class="fragment">JS Modules တွေ အလုပ်လုပ်ပုံ</li>
+            </ul>
+        </section>
+
+        <!-- Slide 3 -->
+        <section data-transition="fade">
+            <h2>Node.js ဆိုတာ ဘာလဲ?</h2>
+            <ul>
+                <li>Node.js ဆိုတာ Browser ပြင်ပမှာ JavaScript ကို Run ပေးနိုင်တဲ့ <b>Runtime Environment</b> တစ်ခုဖြစ်ပါတယ်။</li>
+                <li class="fragment">Chrome ရဲ့ <span class="highlight-text">V8 JavaScript Engine</span> ကို အခြေခံပြီး တည်ဆောက်ထားပါတယ်။</li>
+                <li class="fragment">Server-side programming (Backend) တွေရေးဖို့ အဓိက အသုံးပြုကြပါတယ်။</li>
+            </ul>
+        </section>
+
+        <!-- Slide 4 -->
+        <section data-transition="fade">
+            <h2>Express.js ဆိုတာ ဘာလဲ?</h2>
+            <ul>
+                <li>Express.js ဟာ Node.js အတွက် အလွယ်ကူဆုံးနဲ့ အသုံးအများဆုံး <b>Web Application Framework</b> ဖြစ်ပါတယ်။</li>
+                <li class="fragment">API တွေ ဖန်တီးဖို့၊ Web Server တွေ တည်ဆောက်ဖို့ အရမ်းမြန်ဆန်ပါတယ်။</li>
+                <li class="fragment">Minimalist ဖြစ်ပြီး လိုအပ်တဲ့ Features တွေကို လွယ်လွယ်ကူကူ ထည့်သွင်းနိုင်ပါတယ်။</li>
+            </ul>
+        </section>
+
+        <!-- Slide 5 -->
+        <section>
+            <h2>JavaScript ကို ဘာကြောင့် သုံးတာလဲ?</h2>
+            <p>Node.js ထွက်ပေါ်လာပြီးနောက်မှာ-</p>
+            <ul>
+                <li class="fragment">Frontend (React, Vue) ရော Backend (Node.js) ပါ ဘာသာစကား တစ်ခုတည်း (JS) နဲ့ ရေးနိုင်လာပါတယ်။</li>
+                <li class="fragment"><b>JavaScript Everywhere</b> ဆိုတဲ့ အယူအဆ ဖြစ်ပေါ်လာပါတယ်။</li>
+                <li class="fragment">Community ကြီးမားပြီး NPM ပေါ်မှာ Packages ပေါင်းများစွာ ရှိပါတယ်။</li>
+            </ul>
+        </section>
+
+        <!-- Slide 6 -->
+        <section>
+            <h2><i class="fa-brands fa-js"></i> ES6+ Features (Overview)</h2>
+            <p>Node.js မှာ အဓိက သုံးလေ့ရှိတာကတော့ ES6 (ECMAScript 2015) နဲ့ အထက်မှာ ပါဝင်တဲ့ Features တွေဖြစ်ပါတယ်။</p>
+            <ul>
+                <li>`let` & `const`</li>
+                <li>Arrow Functions</li>
+                <li>Template Literals</li>
+                <li>Destructuring</li>
+                <li>Promises & Async/Await</li>
+            </ul>
+        </section>
+
+        <!-- Slide 7 -->
+        <section data-transition="convex">
+            <h2>၁။ Variables ကြေညာခြင်း</h2>
+            <p>အရင်က <span class="highlight-text">var</span> ကို သုံးခဲ့ပေမယ့် အခုအခါမှာတော့ <span class="highlight-text">let</span> နဲ့ <span class="highlight-text">const</span> ကိုသာ အဓိက သုံးကြပါတယ်။</p>
+            <div class="code-box fragment">
+<span class="comment">// အရင်ပုံစံ (ရှောင်ရှားသင့်)</span><br>
+<span class="keyword">var</span> name = <span class="string">"Aung Aung"</span>;<br><br>
+<span class="comment">// ခေတ်သစ်ပုံစံ (အကြံပြုချက်)</span><br>
+<span class="keyword">let</span> age = <span class="string">25</span>;<br>
+<span class="keyword">const</span> PI = <span class="string">3.14</span>;
+            </div>
+        </section>
+
+        <!-- Slide 8 -->
+        <section>
+            <h2><code>let</code> အကြောင်း သိကောင်းစရာ</h2>
+            <ul>
+                <li><code>let</code> နဲ့ ကြေညာထားတဲ့ ကိန်းရှင် (Variable) ကို နောက်ထပ် Value အသစ် ပြန်ထည့် (Reassign) လို့ရပါတယ်။</li>
+                <li class="fragment"><b>Block Scope</b> ဖြစ်တဲ့အတွက် `{}` အထဲမှာ ကြေညာရင် အပြင်ကနေ လှမ်းခေါ်လို့ မရပါဘူး။</li>
+            </ul>
+            <div class="code-box fragment">
+<span class="keyword">let</span> count = <span class="string">1</span>;<br>
+count = <span class="string">2</span>; <span class="comment">// အလုပ်လုပ်သည်</span>
+            </div>
+        </section>
+
+        <!-- Slide 9 -->
+        <section>
+            <h2><code>const</code> အကြောင်း သိကောင်းစရာ</h2>
+            <ul>
+                <li><code>const</code> (Constant) ဟာ တန်ဖိုး (Value) အသစ် ပြန်ထည့်လို့ <b>မရပါဘူး</b>။</li>
+                <li class="fragment">တစ်ခါ ကြေညာပြီးရင် ပြင်လို့မရတဲ့ အရာတွေ (ဥပမာ - Database URL, Port number) တွေအတွက် သုံးပါတယ်။</li>
+            </ul>
+            <div class="code-box fragment">
+<span class="keyword">const</span> PORT = <span class="string">3000</span>;<br>
+PORT = <span class="string">4000</span>; <span class="comment">// Error တက်မည်</span>
+            </div>
+        </section>
+
+        <!-- Slide 10 -->
+        <section>
+            <h2>Block Scope ကို နားလည်ခြင်း</h2>
+            <p>`let` နဲ့ `const` ဟာ Block ( `{ }` ) အတွင်းမှာသာ အသက်ဝင်ပါတယ်။</p>
+            <div class="code-box">
+<span class="keyword">if</span> (<span class="keyword">true</span>) {<br>
+&nbsp;&nbsp;<span class="keyword">let</span> message = <span class="string">"Hello Node"</span>;<br>
+}<br>
+<span class="function">console.log</span>(message); <span class="comment">// ReferenceError: message is not defined</span>
+            </div>
+        </section>
+
+        <!-- Slide 11 -->
+        <section data-transition="zoom">
+            <h2>၂။ Template Literals (Strings)</h2>
+            <p>String တွေကို ပေါင်းတဲ့အခါ `+` အစား Backticks (<code>` `</code>) ကို သုံးပြီး ပိုမိုလွယ်ကူအောင် ရေးနိုင်ပါတယ်။</p>
+            <ul>
+                <li class="fragment">Variable တွေကို <code>${variable}</code> ပုံစံနဲ့ တိုက်ရိုက် ထည့်သွင်းနိုင်ပါတယ်။</li>
+                <li class="fragment">စာကြောင်းခွဲ (Multi-line strings) တွေကို လွယ်လွယ်ကူကူ ရေးနိုင်ပါတယ်။</li>
+            </ul>
+        </section>
+
+        <!-- Slide 12 -->
+        <section>
+            <h2>Template Literals ဥပမာ</h2>
+            <div class="code-box">
+<span class="keyword">const</span> name = <span class="string">"Maung Maung"</span>;<br>
+<span class="keyword">const</span> role = <span class="string">"Developer"</span>;<br><br>
+<span class="comment">// အရင် String ပေါင်းနည်း</span><br>
+<span class="keyword">const</span> oldWay = <span class="string">"My name is "</span> + name + <span class="string">" and I am a "</span> + role;<br><br>
+<span class="comment">// Template Literal အသုံးပြုနည်း</span><br>
+<span class="keyword">const</span> newWay = <span class="string">`My name is ${name} and I am a ${role}`</span>;
+            </div>
+        </section>
+
+        <!-- Slide 13 -->
+        <section>
+            <h2>၃။ Arrow Functions</h2>
+            <p>Function တွေကို အရင်ကထက် ပိုမိုတိုတောင်းပြီး ရှင်းလင်းအောင် ရေးသားနိုင်တဲ့ နည်းလမ်းဖြစ်ပါတယ်။</p>
+            <p class="fragment">Node.js/Express မှာ Callback တွေရေးရာမှာ အလွန်အသုံးများပါတယ်။</p>
+        </section>
+
+        <!-- Slide 14 -->
+        <section>
+            <h2>Arrow Function ရေးသားပုံ</h2>
+            <div class="code-box">
+<span class="comment">// Normal Function</span><br>
+<span class="keyword">function</span> <span class="function">add</span>(a, b) {<br>
+&nbsp;&nbsp;<span class="keyword">return</span> a + b;<br>
+}<br><br>
+<span class="comment">// Arrow Function</span><br>
+<span class="keyword">const</span> <span class="function">add</span> = (a, b) => {<br>
+&nbsp;&nbsp;<span class="keyword">return</span> a + b;<br>
+};<br><br>
+<span class="comment">// Shortest format (Implicit Return)</span><br>
+<span class="keyword">const</span> <span class="function">add</span> = (a, b) => a + b;
+            </div>
+        </section>
+
+        <!-- Slide 15 -->
+        <section>
+            <h2>Arrow Function နှင့် <code>this</code></h2>
+            <ul>
+                <li>Arrow function တွေရဲ့ အကြီးမားဆုံး အားသာချက်တစ်ခုက ကိုယ်ပိုင် `this` context မရှိတာပါ။</li>
+                <li class="fragment">သူ့ကို ဖန်တီးထားတဲ့ ပတ်ဝန်းကျင် (Lexical scope) ရဲ့ `this` ကိုသာ ဆက်လက်အသုံးပြုပါတယ်။ ဒါကြောင့် `this` ရှုပ်ထွေးမှုကို ဖြေရှင်းပေးပါတယ်။</li>
+            </ul>
+        </section>
+
+        <!-- Slide 16 -->
+        <section data-transition="slide">
+            <h2>၄။ Default Parameters</h2>
+            <p>Function တစ်ခုကို ခေါ်တဲ့အခါ Parameter မထည့်ပေးလိုက်ရင် Default အနေနဲ့ ယူမယ့် တန်ဖိုးကို ကြိုသတ်မှတ်ထားနိုင်ပါတယ်။</p>
+            <div class="code-box fragment">
+<span class="keyword">const</span> <span class="function">greet</span> = (name = <span class="string">"Guest"</span>) => {<br>
+&nbsp;&nbsp;<span class="function">console.log</span>(<span class="string">`Hello ${name}!`</span>);<br>
+};<br><br>
+<span class="function">greet</span>(); <span class="comment">// Hello Guest! ထွက်မည်</span><br>
+<span class="function">greet</span>(<span class="string">"John"</span>); <span class="comment">// Hello John! ထွက်မည်</span>
+            </div>
+        </section>
+
+        <!-- Slide 17 -->
+        <section>
+            <h2>၅။ Rest Parameter (<code>...</code>)</h2>
+            <p>Function တစ်ခုဆီကို Parameters တွေ အများကြီး ပေးပို့လာတဲ့အခါ အားလုံးကို Array တစ်ခုထဲ စုထည့်ပေးဖို့ သုံးပါတယ်။</p>
+            <div class="code-box fragment">
+<span class="keyword">const</span> <span class="function">sumAll</span> = (...numbers) => {<br>
+&nbsp;&nbsp;<span class="comment">// numbers သည် [1, 2, 3, 4] Array ဖြစ်သွားမည်</span><br>
+&nbsp;&nbsp;<span class="keyword">return</span> numbers.reduce((total, num) => total + num, 0);<br>
+};<br><br>
+<span class="function">console.log</span>(<span class="function">sumAll</span>(1, 2, 3, 4)); <span class="comment">// 10</span>
+            </div>
+        </section>
+
+        <!-- Slide 18 -->
+        <section>
+            <h2>၆။ Spread Operator (<code>...</code>)</h2>
+            <p>Rest နဲ့ ပုံစံတူပေမယ့် အလုပ်လုပ်ပုံ ပြောင်းပြန်ပါ။ Array သို့မဟုတ် Object တွေကို ဖြန့်ထုတ် (Unpack) ဖို့ သုံးပါတယ်။</p>
+            <div class="code-box fragment">
+<span class="keyword">const</span> arr1 = [1, 2, 3];<br>
+<span class="keyword">const</span> arr2 = [...arr1, 4, 5]; <br>
+<span class="comment">// arr2 = [1, 2, 3, 4, 5] ဖြစ်သွားမည်</span><br><br>
+<span class="keyword">const</span> user = { name: <span class="string">"Mg Mg"</span>, age: 20 };<br>
+<span class="keyword">const</span> newUser = { ...user, city: <span class="string">"Yangon"</span> };
+            </div>
+        </section>
+
+        <!-- Slide 19 -->
+        <section data-transition="convex">
+            <h2>၇။ Destructuring (Object)</h2>
+            <p>Object တွေထဲက Data တွေကို လွယ်လွယ်ကူကူ ဆွဲထုတ်ပြီး Variable အနေနဲ့ ပြောင်းလဲသုံးစွဲနည်း ဖြစ်ပါတယ်။</p>
+            <p>Express မှာ `req.body` ထဲက data တွေ ဆွဲထုတ်ရာမှာ အသုံးများပါတယ်။</p>
+        </section>
+
+        <!-- Slide 20 -->
+        <section>
+            <h2>Object Destructuring ဥပမာ</h2>
+            <div class="code-box">
+<span class="keyword">const</span> user = {<br>
+&nbsp;&nbsp;username: <span class="string">"admin"</span>,<br>
+&nbsp;&nbsp;email: <span class="string">"admin@test.com"</span><br>
+};<br><br>
+<span class="comment">// အရင်နည်းလမ်း</span><br>
+<span class="keyword">const</span> username = user.username;<br><br>
+<span class="comment">// Destructuring အသုံးပြုနည်း</span><br>
+<span class="keyword">const</span> { username, email } = user;
+            </div>
+        </section>
+
+        <!-- Slide 21 -->
+        <section>
+            <h2>၈။ Destructuring (Array)</h2>
+            <p>Array တွေကနေလည်း Index အလိုက် Variable အဖြစ် ဆွဲထုတ်နိုင်ပါတယ်။</p>
+            <div class="code-box fragment">
+<span class="keyword">const</span> colors = [<span class="string">"Red"</span>, <span class="string">"Green"</span>, <span class="string">"Blue"</span>];<br><br>
+<span class="keyword">const</span> [firstColor, secondColor] = colors;<br><br>
+<span class="function">console.log</span>(firstColor); <span class="comment">// "Red"</span><br>
+<span class="function">console.log</span>(secondColor); <span class="comment">// "Green"</span>
+            </div>
+        </section>
+
+        <!-- Slide 22 -->
+        <section>
+            <h2>၉။ Object Property Shorthand</h2>
+            <p>Key နဲ့ Value (Variable Name) နာမည်တူနေပါက တစ်ခါတည်း အတိုချုံး ရေးနိုင်ပါတယ်။</p>
+            <div class="code-box fragment">
+<span class="keyword">const</span> name = <span class="string">"Ko Ko"</span>;<br>
+<span class="keyword">const</span> age = 30;<br><br>
+<span class="comment">// ရှည်လျားသောရေးနည်း</span><br>
+<span class="keyword">const</span> user1 = { name: name, age: age };<br><br>
+<span class="comment">// Shorthand ရေးနည်း</span><br>
+<span class="keyword">const</span> user2 = { name, age };
+            </div>
+        </section>
+
+        <!-- Slide 23 -->
+        <section data-transition="slide">
+            <h2>၁၀။ Array Methods (Map, Filter)</h2>
+            <p>Data တွေကို Loop ပတ်ရာမှာ `for` loop အစား Functional Programming ပုံစံ Array Methods တွေကို Node.js မှာ အဓိက သုံးပါတယ်။</p>
+            <ul>
+                <li class="fragment"><code>.map()</code> - Array အသစ်တစ်ခု ပြောင်းလဲဖန်တီးရန်။</li>
+                <li class="fragment"><code>.filter()</code> - လိုချင်တဲ့ Data တွေကို စစ်ထုတ်ရန်။</li>
+            </ul>
+        </section>
+
+        <!-- Slide 24 -->
+        <section>
+            <h2><code>Array.map()</code> အသုံးပြုပုံ</h2>
+            <p>Database က ရလာတဲ့ Data တွေကို ပုံစံပြောင်းရာမှာ သုံးပါတယ်။</p>
+            <div class="code-box">
+<span class="keyword">const</span> numbers = [1, 2, 3];<br><br>
+<span class="keyword">const</span> doubled = numbers.map(num => num * 2);<br><br>
+<span class="function">console.log</span>(doubled); <span class="comment">// [2, 4, 6]</span>
+            </div>
+        </section>
+
+        <!-- Slide 25 -->
+        <section>
+            <h2><code>Array.filter()</code> အသုံးပြုပုံ</h2>
+            <div class="code-box">
+<span class="keyword">const</span> users = [<br>
+&nbsp;&nbsp;{ name: <span class="string">"Aung"</span>, active: <span class="keyword">true</span> },<br>
+&nbsp;&nbsp;{ name: <span class="string">"Su"</span>, active: <span class="keyword">false</span> }<br>
+];<br><br>
+<span class="keyword">const</span> activeUsers = users.filter(user => user.active === <span class="keyword">true</span>);<br>
+<span class="comment">// Aung ရဲ့ Data ကိုသာ Array အသစ်အနေနဲ့ ရမည်</span>
+            </div>
+        </section>
+
+        <!-- Slide 26 -->
+        <section>
+            <h2>၁၁။ Asynchronous JavaScript</h2>
+            <p>Node.js ဟာ <b>Single-threaded Non-blocking I/O</b> ဖြစ်ပါတယ်။ ဆိုလိုတာက အလုပ်တစ်ခု မပြီးမချင်း စောင့်မနေဘဲ တခြားအလုပ်တွေကို ဆက်လုပ်နေတာပါ။</p>
+            <ul>
+                <li class="fragment">Database က Data ယူခြင်း (DB Queries)</li>
+                <li class="fragment">File တွေ ဖတ်ခြင်း/ရေးခြင်း (File System)</li>
+                <li class="fragment">API တွေ လှမ်းခေါ်ခြင်း (HTTP Requests)</li>
+            </ul>
+        </section>
+
+        <!-- Slide 27 -->
+        <section data-transition="zoom">
+            <h2>Callbacks ဆိုတာ ဘာလဲ?</h2>
+            <p>အလုပ်တစ်ခုပြီးသွားရင် ဆက်လုပ်မယ့် Function ကို Parameter အနေနဲ့ ထည့်ပေးလိုက်တာကို Callback လို့ခေါ်ပါတယ်။</p>
+            <div class="code-box fragment">
+<span class="keyword">const</span> fs = require(<span class="string">'fs'</span>);<br><br>
+fs.readFile(<span class="string">'data.txt'</span>, <span class="string">'utf8'</span>, (err, data) => {<br>
+&nbsp;&nbsp;<span class="keyword">if</span> (err) throw err;<br>
+&nbsp;&nbsp;<span class="function">console.log</span>(data);<br>
+});
+            </div>
+        </section>
+
+        <!-- Slide 28 -->
+        <section>
+            <h2>Callback Hell (Pyramid of Doom)</h2>
+            <p>Callback တွေ တစ်ခုထဲ တစ်ခု အဆင့်ဆင့် အများကြီး ထပ်ရေးလာရတဲ့အခါ Code ဟာ ဖတ်ရခက်လာပြီး ရှင်းရခက်တဲ့ ပြဿနာပါ။</p>
+            <div class="code-box fragment">
+getData(<span class="keyword">function</span>(a) {<br>
+&nbsp;&nbsp;getMoreData(a, <span class="keyword">function</span>(b) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;getMoreData(b, <span class="keyword">function</span>(c) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// ရှုပ်ထွေးသွားပြီ...</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;});<br>
+&nbsp;&nbsp;});<br>
+});
+            </div>
+        </section>
+
+        <!-- Slide 29 -->
+        <section>
+            <h2>၁၂။ Promises</h2>
+            <p>Callback Hell ကို ဖြေရှင်းဖို့ ES6 မှာ Promise တွေ ပါလာပါတယ်။ အလုပ်တစ်ခု ပြီးမြောက်ခြင်း (Resolve) သို့မဟုတ် ကျရှုံးခြင်း (Reject) ကို ကိုယ်စားပြုပါတယ်။</p>
+            <ul>
+                <li class="fragment"><code>Pending</code> (လုပ်ဆောင်ဆဲ)</li>
+                <li class="fragment"><code>Fulfilled</code> (အောင်မြင်စွာပြီးဆုံး)</li>
+                <li class="fragment"><code>Rejected</code> (အမှားအယွင်းဖြစ်ပေါ်)</li>
+            </ul>
+        </section>
+
+        <!-- Slide 30 -->
+        <section>
+            <h2>Promise အသုံးပြုနည်း (.then / .catch)</h2>
+            <div class="code-box">
+fetchData()<br>
+&nbsp;&nbsp;.then(data => {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="function">console.log</span>(<span class="string">"Data ရပါပြီ:"</span>, data);<br>
+&nbsp;&nbsp;})<br>
+&nbsp;&nbsp;.catch(error => {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="function">console.error</span>(<span class="string">"Error ဖြစ်နေသည်:"</span>, error);<br>
+&nbsp;&nbsp;});
+            </div>
+        </section>
+
+        <!-- Slide 31 -->
+        <section data-transition="slide">
+            <h2>၁၃။ Async / Await</h2>
+            <p>Promise တွေကို ပိုမိုရှင်းလင်းအောင် Synchronous code (အစဉ်လိုက် အလုပ်လုပ်သော) ရေးဟန်မျိုးနဲ့ ပြောင်းရေးနိုင်တဲ့ အကောင်းဆုံးနည်းလမ်း ဖြစ်ပါတယ်။</p>
+            <p class="fragment">Express Route တွေ Database နဲ့ ချိတ်ဆက်ရာမှာ မဖြစ်မနေ အသုံးပြုရပါတယ်။</p>
+        </section>
+
+        <!-- Slide 32 -->
+        <section>
+            <h2>Async / Await ဥပမာ</h2>
+            <div class="code-box">
+<span class="keyword">const</span> <span class="function">getUser</span> = <span class="keyword">async</span> () => {<br>
+&nbsp;&nbsp;<span class="keyword">try</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">const</span> user = <span class="keyword">await</span> User.findById(id); <span class="comment">// ပြီးတဲ့အထိစောင့်မည်</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="function">console.log</span>(user);<br>
+&nbsp;&nbsp;} <span class="keyword">catch</span> (error) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="function">console.log</span>(error);<br>
+&nbsp;&nbsp;}<br>
+};
+            </div>
+        </section>
+
+        <!-- Slide 33 -->
+        <section>
+            <h2><code>try...catch</code> Block</h2>
+            <p>Async/Await သုံးတဲ့အခါ Error တွေကို ဖမ်းယူဖို့ <code>try...catch</code> ကို သုံးရပါတယ်။</p>
+            <ul>
+                <li><b>try { }</b> ထဲမှာ အလုပ်လုပ်စေချင်တဲ့ Code ရေးပါတယ်။</li>
+                <li><b>catch (err) { }</b> ထဲမှာ Error တက်ခဲ့ရင် ဖြေရှင်းမယ့် Code ကို ရေးပါတယ်။</li>
+            </ul>
+        </section>
+
+        <!-- Slide 34 -->
+        <section>
+            <h2>၁၄။ JavaScript Modules Systems</h2>
+            <p>Code တွေကို ဖိုင်တစ်ခုတည်းမှာ အကုန်မရေးဘဲ ဖိုင်ခွဲပြီး ရေးသားချိတ်ဆက်တာကို Module လို့ခေါ်ပါတယ်။ Node.js မှာ အဓိက System နှစ်ခုရှိပါတယ်။</p>
+            <ol>
+                <li class="fragment"><b>CommonJS</b> (Node.js ၏ မူလစနစ်)</li>
+                <li class="fragment"><b>ES Modules (ESM)</b> (ခေတ်သစ် JS စနစ်)</li>
+            </ol>
+        </section>
+
+        <!-- Slide 35 -->
+        <section data-transition="convex">
+            <h2>CommonJS (require / module.exports)</h2>
+            <p>Node.js ဟာ မူလကတည်းက CommonJS ကိုသုံးပါတယ်။</p>
+            <div class="code-box fragment">
+<span class="comment">// math.js (Export လုပ်ခြင်း)</span><br>
+<span class="keyword">const</span> add = (a, b) => a + b;<br>
+module.exports = add;<br><br>
+<span class="comment">// app.js (Import လုပ်ခြင်း)</span><br>
+<span class="keyword">const</span> addFn = require(<span class="string">'./math'</span>);
+            </div>
+        </section>
+
+        <!-- Slide 36 -->
+        <section>
+            <h2>ES Modules (import / export)</h2>
+            <p>ES6 ကနေ စတင်မိတ်ဆက်ခဲ့ပြီး React လို Frontend တွေမှာ အများဆုံးသုံးပါတယ်။ Node.js မှာသုံးဖို့ <code>package.json</code> မှာ <code>"type": "module"</code> ထည့်ပေးရပါတယ်။</p>
+            <div class="code-box fragment">
+<span class="comment">// math.js</span><br>
+<span class="keyword">export const</span> add = (a, b) => a + b;<br><br>
+<span class="comment">// app.js</span><br>
+<span class="keyword">import</span> { add } <span class="keyword">from</span> <span class="string">'./math.js'</span>;
+            </div>
+        </section>
+
+        <!-- Slide 37 -->
+        <section>
+            <h2>၁၅။ Node.js Global Variables</h2>
+            <p>Browser မှာ <code>window</code> object ရှိသလို Node.js မှာလည်း <code>global</code> object နဲ့ တခြား Built-in variables တွေ ရှိပါတယ်။</p>
+            <ul>
+                <li><code>__dirname</code> : လက်ရှိဖိုင်ရှိနေသော ဖိုဒါလမ်းကြောင်း (Directory path)</li>
+                <li><code>__filename</code> : လက်ရှိဖိုင်၏ အမည်အပြည့်အစုံ</li>
+            </ul>
+        </section>
+
+        <!-- Slide 38 -->
+        <section>
+            <h2>၁၆။ Node.js <code>process</code> Object</h2>
+            <p>လက်ရှိ အလုပ်လုပ်နေတဲ့ Node Process ကို ထိန်းချုပ်ဖို့ သုံးပါတယ်။</p>
+            <div class="code-box fragment">
+<span class="comment">// Environment Variables (e.g. .env ဖိုင်မှ ယူရန်)</span><br>
+<span class="keyword">const</span> port = process.env.PORT || <span class="string">3000</span>;<br><br>
+<span class="comment">// ပရိုဂရမ်ကို ရပ်တန့်ရန်</span><br>
+process.exit(1);
+            </div>
+        </section>
+
+        <!-- Slide 39 -->
+        <section data-transition="slide">
+            <h2>၁၇။ File System (<code>fs</code> module)</h2>
+            <p>Node.js ရဲ့ အားသာချက်က ကွန်ပျူတာပေါ်က ဖိုင်တွေကို ဖတ်/ရေး လုပ်နိုင်တာပါ။</p>
+            <div class="code-box fragment">
+<span class="keyword">const</span> fs = require(<span class="string">'fs'</span>);<br><br>
+<span class="comment">// ဖိုင်အသစ်ရေးခြင်း (Synchronous)</span><br>
+fs.writeFileSync(<span class="string">'note.txt'</span>, <span class="string">'Hello Node!'</span>);<br><br>
+<span class="comment">// ဖိုင်ဖတ်ခြင်း</span><br>
+<span class="keyword">const</span> data = fs.readFileSync(<span class="string">'note.txt'</span>, <span class="string">'utf-8'</span>);
+            </div>
+        </section>
+
+        <!-- Slide 40 -->
+        <section>
+            <h2>၁၈။ Express.js မိတ်ဆက်</h2>
+            <p>Express ဟာ Node.js ပေါ်မှာ အခြေခံထားတဲ့ Web Framework ဖြစ်ပါတယ်။ Server တည်ဆောက်တာကို အလွန်ရိုးရှင်းစေပါတယ်။</p>
+            <div class="code-box fragment">
+<span class="keyword">const</span> express = require(<span class="string">'express'</span>);<br>
+<span class="keyword">const</span> app = express();<br><br>
+app.listen(3000, () => {<br>
+&nbsp;&nbsp;<span class="function">console.log</span>(<span class="string">"Server running on port 3000"</span>);<br>
+});
+            </div>
+        </section>
+
+        <!-- Slide 41 -->
+        <section>
+            <h2>၁၉။ Express Routing</h2>
+            <p>Client ကနေ လာတဲ့ URL Paths (ဥပမာ - /users, /products) နဲ့ HTTP Methods (GET, POST) တွေကို လက်ခံပြီး တုံ့ပြန်ပေးတာဖြစ်ပါတယ်။</p>
+        </section>
+
+        <!-- Slide 42 -->
+        <section>
+            <h2>Routing ဥပမာ (GET Request)</h2>
+            <div class="code-box">
+app.get(<span class="string">'/welcome'</span>, (req, res) => {<br>
+&nbsp;&nbsp;res.send(<span class="string">'Welcome to my Express API!'</span>);<br>
+});<br><br>
+app.get(<span class="string">'/users/:id'</span>, (req, res) => {<br>
+&nbsp;&nbsp;<span class="comment">// URL ထဲက id ကို ဆွဲယူခြင်း</span><br>
+&nbsp;&nbsp;<span class="keyword">const</span> userId = req.params.id;<br>
+&nbsp;&nbsp;res.json({ id: userId, name: <span class="string">'Maung Maung'</span> });<br>
+});
+            </div>
+        </section>
+
+        <!-- Slide 43 -->
+        <section>
+            <h2>၂၀။ Request Object (<code>req</code>)</h2>
+            <p>Client (Browser / Postman) ဘက်ကနေ ပေးပို့လိုက်တဲ့ အချက်အလက်တွေ ပါဝင်ပါတယ်။</p>
+            <ul>
+                <li><code>req.body</code> : POST data (Form data / JSON)</li>
+                <li><code>req.params</code> : URL parameters (e.g. /users/:id)</li>
+                <li><code>req.query</code> : URL query strings (e.g. ?search=apple)</li>
+            </ul>
+        </section>
+
+        <!-- Slide 44 -->
+        <section>
+            <h2>၂၁။ Response Object (<code>res</code>)</h2>
+            <p>Server ကနေ Client ဆီကို ပြန်လည်ပေးပို့မယ့် Data တွေကို ထိန်းချုပ်ပါတယ်။</p>
+            <ul>
+                <li><code>res.send()</code> : ရိုးရိုး စာသားပို့ရန်</li>
+                <li><code>res.json()</code> : JSON data (API) ပို့ရန်</li>
+                <li><code>res.status()</code> : HTTP Status Code (200, 404, 500) သတ်မှတ်ရန်</li>
+            </ul>
+        </section>
+
+        <!-- Slide 45 -->
+        <section data-transition="convex">
+            <h2>၂၂။ Express Middleware</h2>
+            <p>Request ရောက်လာချိန်နဲ့ Response ပြန်ပို့ချိန် ကြား (Middle) မှာ ဝင်ရောက်လုပ်ဆောင်ပေးတဲ့ Function တွေဖြစ်ပါတယ်။</p>
+            <p class="fragment">ဥပမာ - Authentication စစ်ဆေးခြင်း၊ Data တွေကို JSON ပြောင်းပေးခြင်း (body-parser)။</p>
+        </section>
+
+        <!-- Slide 46 -->
+        <section>
+            <h2>Middleware ရေးသားပုံ</h2>
+            <div class="code-box">
+<span class="keyword">const</span> logger = (req, res, next) => {<br>
+&nbsp;&nbsp;<span class="function">console.log</span>(<span class="string">`Request လာနေသည်: ${req.method} ${req.url}`</span>);<br>
+&nbsp;&nbsp;next(); <span class="comment">// နောက်ထပ် Function သို့ ဆက်သွားရန် မဖြစ်မနေလိုသည်</span><br>
+};<br><br>
+app.use(logger); <span class="comment">// Global Middleware အဖြစ်သုံးခြင်း</span>
+            </div>
+        </section>
+
+        <!-- Slide 47 -->
+        <section>
+            <h2>၂၃။ Built-in Middlewares</h2>
+            <p>Express မှာ အသင့်ပါဝင်တဲ့ Middleware အချို့ရှိပါတယ်။</p>
+            <div class="code-box fragment">
+<span class="comment">// Client ကပို့တဲ့ JSON data ကို ဖတ်နိုင်ရန်</span><br>
+app.use(express.json());<br><br>
+<span class="comment">// HTML Form က Data တွေကို ဖတ်နိုင်ရန်</span><br>
+app.use(express.urlencoded({ extended: <span class="keyword">true</span> }));
+            </div>
+        </section>
+
+        <!-- Slide 48 -->
+        <section>
+            <h2>၂၄။ Error Handling Middleware</h2>
+            <p>Express မှာ Error တွေတက်လာရင် ဖမ်းယူဖြေရှင်းဖို့ သီးသန့် Middleware ရေးနိုင်ပါတယ်။ Parameter (၄) ခု ပါဝင်ပါတယ်။</p>
+            <div class="code-box fragment">
+app.use((err, req, res, next) => {<br>
+&nbsp;&nbsp;<span class="function">console.error</span>(err.stack);<br>
+&nbsp;&nbsp;res.status(500).json({<br>
+&nbsp;&nbsp;&nbsp;&nbsp;message: <span class="string">"Server တွင် အမှားအယွင်းဖြစ်နေပါသည်!"</span><br>
+&nbsp;&nbsp;});<br>
+});
+            </div>
+        </section>
+
+        <!-- Slide 49 -->
+        <section data-transition="zoom">
+            <h2>၂၅။ Best Practices အကျဉ်းချုပ်</h2>
+            <ul>
+                <li class="fragment"><code>var</code> အစား <code>let</code> နှင့် <code>const</code> ကိုသာ အမြဲသုံးပါ။</li>
+                <li class="fragment">Asynchronous Code တွေအတွက် <code>Async/Await</code> ကို သုံးပါ။ Error ဖမ်းဖို့ <code>try/catch</code> မမေ့ပါနဲ့။</li>
+                <li class="fragment">Code တွေကို တစ်ဖိုင်တည်းမှာ အကုန်မရေးဘဲ <code>Modules</code> တွေခွဲရေးပါ။ (MVC pattern)</li>
+                <li class="fragment">API ပြန်ပေးရင် Status Codes တွေ မှန်ကန်စွာ သုံးပါ။ (200, 201, 400, 404, 500)</li>
+            </ul>
+        </section>
+
+        <!-- Slide 50 -->
+        <section class="title-slide" data-transition="slide">
+            <i class="fa-solid fa-laptop-code icon-large" style="color: #F0DB4F;"></i>
+            <h1>ကျေးဇူးတင်ပါတယ်</h1>
+            <h3>Q & A (မေးခွန်းများ မေးနိုင်ပါပြီ)</h3>
+            <p>Happy Coding with Node.js & Express!</p>
+        </section>
+
+    </div>
+</div>
+
+<!-- RevealJS Script -->
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.js"></script>
+<script>
+    // Reveal.js Initialization & Configuration
+    Reveal.initialize({
+        controls: true,
+        progress: true,
+        center: true,
+        hash: true,
+        // Responsive Presentation Size
+        width: 1200,
+        height: 700,
+        margin: 0.1,
+        minScale: 0.2,
+        maxScale: 2.0,
+        // Global transition effect
+        transition: 'slide', // none/fade/slide/convex/concave/zoom
+    });
+</script>
+</body>
+</html>
